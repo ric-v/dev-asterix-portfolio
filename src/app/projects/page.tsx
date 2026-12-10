@@ -7,7 +7,7 @@ export const revalidate = 3600;
 
 export const metadata: Metadata = {
   title: "Products",
-  description: "Every product shipped under astrx.dev — NexQL, NexQL MCP, NexQL Themes, pacpad, drawdown, Divulge, Glog and more.",
+  description: "Every product shipped under astrx.dev — NexQL, NexQL MCP, NexQL Themes, pacpad, drawdown, Nordlys, P2S VPN, Divulge, Glog and more.",
   alternates: { canonical: "/" },
 };
 

@@ -81,7 +81,7 @@ export default async function ProjectsHome() {
           >
             astrx.dev is home to <span className="keyword-interactive">open-source developer tools</span>, apps and
             libraries — <span className="keyword-interactive">NexQL for PostgreSQL</span>, pacpad, drawdown and more.
-            Every product here is shipped and <span className="keyword-interactive">open source</span>.
+            Every product here is shipped, and almost all of it is <span className="keyword-interactive">open source</span>.
           </p>
 
           <ul className="rise flex flex-wrap gap-2" aria-label="Product categories" style={{ "--d": "350ms" } as React.CSSProperties}>
