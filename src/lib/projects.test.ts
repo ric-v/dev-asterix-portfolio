@@ -15,6 +15,7 @@ describe('project registry', () => {
       expect(PROJECT_CATEGORIES).toContain(p.category);
       if (p.demoId) expect(DEMO_CONTENT[p.demoId], p.slug).toBeDefined();
       expect(p.highlights.length).toBeGreaterThan(0);
+      expect(p.why.trim().length).toBeGreaterThan(20);
     }
   });
 
@@ -32,7 +33,8 @@ describe('project registry', () => {
     const featured = featuredProjects().map((p) => p.slug).sort();
     expect(featured).toEqual(
       ['and-the-time-is', 'asterix-os', 'divulge', 'drawdown', 'glog', 'go-func-collections',
-       'nexql', 'nexql-mcp', 'nexql-themes', 'pacpad', 'task-master'].sort(),
+       'nexql', 'nexql-mcp', 'nexql-themes', 'pacpad', 'task-master',
+       'nordlys', 'wallrotator', 'p2s-vpn', 'desk-critter'].sort(),
     );
   });
 

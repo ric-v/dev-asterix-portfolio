@@ -13,12 +13,13 @@
  * To add a project: append an entry below. Keep `slug` URL-safe and unique.
  */
 
-export type ProjectCategory = "Developer tools" | "Web apps" | "CLI & TUI" | "Libraries";
+export type ProjectCategory = "Developer tools" | "Web apps" | "CLI & TUI" | "Desktop & system" | "Libraries";
 
 export const PROJECT_CATEGORIES: ProjectCategory[] = [
   "Developer tools",
   "Web apps",
   "CLI & TUI",
+  "Desktop & system",
   "Libraries",
 ];
 
@@ -67,6 +68,8 @@ export interface Project {
   tagline: string;
   /** Two- or three-sentence summary. */
   description: string;
+  /** One human sentence on the problem it solves — why it exists. */
+  why: string;
   /** Concrete capabilities — what it actually does. */
   highlights: string[];
   category: ProjectCategory;
@@ -100,10 +103,13 @@ export const PROJECTS: Project[] = [
     description:
       "A VS Code extension that brings connection management, schema exploration, SQL notebooks, " +
       "query intelligence and safe database operations into the editor you already build software in. " +
-      "Formerly known as PgStudio.",
+      "Formerly known as PgStudio. Open core: the core is MIT-licensed, and the Marketplace build adds Pro features such as AI chat and MCP.",
+    why:
+      "Production databases are easy to break by accident. NexQL builds guardrails — environment tagging, SSH tunnels and human-approved execution — into the editor you already work in.",
     highlights: [
       "Native .pgsql notebooks with completion, result streaming and export",
-      "EXPLAIN CodeLens, query history, index usage and table intelligence",
+      "EXPLAIN CodeLens, query history, index usage and a one-click Database Health Report",
+      "Inline warnings for risky DDL (locking index builds, unguarded DELETE) with a safer one-click fix",
       "SSL, SSH tunnels and environment tagging that guard production",
       "AI assistance and MCP tools — execution always stays human-approved",
     ],
@@ -130,11 +136,16 @@ export const PROJECTS: Project[] = [
     tagline: "A standalone, schema-aware Postgres MCP server — read-only by default.",
     description:
       "A single Rust binary any MCP client can spawn — Claude Desktop, Cursor, VS Code, Zed. " +
-      "It ships NexQL's offline schema index so agents ground their SQL in tables that actually exist.",
+      "It ships NexQL's offline schema index so agents ground their SQL in tables that actually exist. " +
+      "One download installs it in Claude Desktop; one command wires up a dozen other MCP clients.",
+    why:
+      "AI agents guess at table names and get SQL wrong. This hands them an offline index of your real schema, read-only by default, so what they write is grounded and can't quietly change data.",
     highlights: [
       "55 tools across schema, query, context, performance, write and admin",
+      "One-click Claude Desktop bundle, plus setup for Cursor, Codex, Gemini CLI, Copilot CLI, Zed and more",
+      "Add a database mid-chat without the password ever passing through the model",
       "Offline schema index: TF-IDF, inferred join graph and value profiles",
-      "Access modes, allow/deny lists, PII controls and audit logging",
+      "Read-only by default: file and server escape functions are blocked on the SQL itself, and PII columns are masked",
       "stdio and HTTP transports with bearer auth and rate limiting",
     ],
     category: "Developer tools",
@@ -155,10 +166,13 @@ export const PROJECTS: Project[] = [
     description:
       "39 scenario-anchored variants — dark, light, OLED, homage, seasonal and more — sharing one design " +
       "language: quiet keywords, a cool-to-warm syntax spectrum and a single accent reserved for errors.",
+    why:
+      "Database work means hours of reading SQL. These themes quiet the tokens you see most and reserve a single accent for errors, so the thing that needs attention is the thing that stands out.",
     highlights: [
       "39 variants: dark, light, OLED, Postgres homage, seasonal and more",
       "The more often a token appears, the quieter its colour",
       "One reserved accent — magenta always means an error",
+      "Every theme also colours the NexQL extension, so the editor and extension match",
       "Available on the VS Code Marketplace and Open VSX",
     ],
     category: "Developer tools",
@@ -180,20 +194,27 @@ export const PROJECTS: Project[] = [
     name: "pacpad",
     owner: "ric-v",
     repo: "pacpad",
-    tagline: "A terminal app manager for Arch Linux.",
+    tagline: "A terminal app manager for Arch Linux — with a Pac-Man overlay.",
     description:
-      "One ratatui TUI to browse, search and manage repo and AUR packages — plus create and remove " +
-      "Chrome web-app and TUI-app launchers.",
+      "One ratatui TUI for Arch repos, live AUR search and update checks, plus Chromium web-app and TUI-app launchers. " +
+      "Every package transaction runs behind an animated Pac-Man progress lane. Works on Arch, CachyOS, EndeavourOS, Manjaro, Omarchy and more.",
+    why:
+      "Managing packages on Arch means juggling pacman, AUR helpers and app launchers. pacpad puts them in one terminal app and shows the exact command before anything runs.",
     highlights: [
-      "Fuzzy search across every configured repo; AUR-aware via yay/paru",
-      "Every action previews the exact command before anything runs",
-      "Runs package actions in its own pseudo-terminal — sudo and PKGBUILD prompts still work",
-      "Parses the pacman database directly, with no libalpm FFI",
+      "Animated Pac-Man overlay for every install, update and removal, with real download speed and ETA",
+      "Fuzzy search across every configured repo plus live AUR search; AUR targets hand off to yay or paru",
+      "Updates tab with side-by-side version diffs, using a pure-Rust port of pacman's vercmp",
+      "Every action previews the exact command first; removing core packages means typing REMOVE",
+      "Runs actions in its own pseudo-terminal, so sudo and PKGBUILD prompts still work",
+      "Headless CLI for scripts and status bars; reads the pacman database directly, with no libalpm",
     ],
     category: "CLI & TUI",
     language: "Rust",
     stack: ["Rust", "ratatui", "Arch Linux"],
     featured: true,
+    liveUrl: "https://pacpad.astrx.dev",
+    links: [{ label: "Live demo", url: "https://ric-v.github.io/pacpad/" }],
+    icon: "/icons/pacpad.svg",
   },
   {
     slug: "and-the-time-is",
@@ -204,6 +225,8 @@ export const PROJECTS: Project[] = [
     description:
       "Pin the time zones you care about and see live time, UTC offset and the difference from your own — " +
       "or pick a moment and see what time it was everywhere else.",
+    why:
+      "Scheduling across time zones means doing offset maths in your head. This keeps the zones you care about side by side, live, and answers \"what time was it everywhere then?\"",
     highlights: [
       "Search zones by city, IANA name, abbreviation or UTC offset",
       "Pinned cards with live time and offset relative to you",
@@ -227,11 +250,14 @@ export const PROJECTS: Project[] = [
     description:
       "Visualise your equity curve, analyse drawdowns, log every transaction and spot patterns in your " +
       "trading — in a clean, fast interface instead of a spreadsheet.",
+    why:
+      "A spreadsheet hides what your trades are telling you. drawdown turns a plain trade log into an equity curve, drawdown periods and a calendar, so patterns show up without formulas.",
     highlights: [
       "Real-time KPI dashboard: win rate, profit factor and more",
       "Interactive equity curve with drawdown periods",
       "Colour-coded performance calendar",
       "Multi-fund tracking and a searchable transaction journal",
+      "Sign in with Google or Microsoft and back your data up to Drive or OneDrive",
     ],
     category: "Web apps",
     language: "TypeScript",
@@ -243,13 +269,15 @@ export const PROJECTS: Project[] = [
   },
   {
     slug: "asterix-os",
-    name: "asterix OS",
+    name: "Asterix OS",
     owner: "dev-asterix",
     repo: "portfolio",
     tagline: "A desktop operating system in your browser — and the home of every astrx.dev product.",
     description:
       "A browser-based desktop with draggable windows, a terminal, a virtual file system and a live GitHub " +
       "file explorer — where each astrx.dev product opens in its own window.",
+    why:
+      "A list of products is flat. Asterix OS lets you open each one in its own window — README, code and a terminal included — and poke around the way you would on a real desktop.",
     highlights: [
       "Window manager with snapping, resizing and a taskbar",
       "Terminal with a virtual UNIX-style file system",
@@ -272,6 +300,8 @@ export const PROJECTS: Project[] = [
     description:
       "Upload a file-based key-value database, work on a local copy — view, add, update and remove pairs and " +
       "buckets — then download the result. A Go service with a web UI.",
+    why:
+      "Key-value database files are opaque unless you write code to read them. Divulge lets you open one in a browser, fix it on a local copy, and download the result.",
     highlights: [
       "Upload a database file and edit a local copy safely",
       "View, add, update and remove key-value pairs",
@@ -287,6 +317,100 @@ export const PROJECTS: Project[] = [
     icon: "https://raw.githubusercontent.com/ric-v/divulge-keyvalue-db-ui/HEAD/ui/public/logo-120px.png",
   },
 
+  {
+    slug: "nordlys",
+    name: "Nordlys",
+    owner: "nordlys-de",
+    repo: "nordlys",
+    tagline: "A frosted, keyboard-first Linux desktop, written in Rust.",
+    description:
+      "A desktop environment in Rust: a bar, launcher, shelves, notifications and lock screen, plus its own " +
+      "Wayland compositor. The newest window takes the centre of the screen and the one it replaces goes to a shelf beside it. " +
+      "Early days: the shell runs as a Hyprland session today, and the compositor session is newer and less tried.",
+    why:
+      "Tiling and floating desktops both make you manage windows by hand. Nordlys always puts the newest window in the middle and shelves the rest, so the same keys work from ultrawide to laptop.",
+    highlights: [
+      "Newest window in the centre, previous ones on a shelf, on any screen size",
+      "Smithay-based compositor with blur, shelf previews and XWayland",
+      "Bar, launcher, notifications, OSD and lock screen that also run on Niri or Hyprland",
+      "Graphical Settings app and a palette-driven theme generator",
+    ],
+    category: "Desktop & system",
+    language: "Rust",
+    stack: ["Rust", "Wayland", "Smithay", "iced"],
+    featured: true,
+    links: [{ label: "nordlys-de on GitHub", url: "https://github.com/nordlys-de" }],
+  },
+  {
+    slug: "wallrotator",
+    name: "Wallpaper Rotator",
+    owner: "ric-v",
+    repo: "omarchy-wallrotator",
+    tagline: "A tray app that rotates wallpapers on any Linux desktop.",
+    description:
+      "Pulls still wallpapers from Wallhaven or looping video wallpapers from Pixabay and changes them on a schedule, " +
+      "with different tags and colour palettes for morning, noon, evening and night. Also ships as a topbar plugin for Omarchy.",
+    why:
+      "Wallpaper changers are tied to one desktop. This one detects KDE, GNOME, XFCE, Hyprland, sway and others on its own, and picks images to match the time of day.",
+    highlights: [
+      "Static wallpapers from Wallhaven or muted live video from Pixabay",
+      "Separate tags and colour palettes for morning, noon, evening and night",
+      "Start/stop, next, previous and shuffle from the system tray",
+      "Detects your desktop automatically; installs for your user with no root",
+    ],
+    category: "Desktop & system",
+    language: "Python",
+    stack: ["Python", "Qt", "Linux"],
+    featured: true,
+  },
+  {
+    slug: "p2s-vpn",
+    name: "P2S VPN",
+    owner: "ric-v",
+    repo: "open-azure-p2s-vpn-client",
+    tagline: "Connect to several Azure VPNs at once on Windows.",
+    description:
+      "An open-source Windows client for Azure Point-to-Site VPNs with Microsoft Entra ID sign-in. " +
+      "Each profile gets its own network adapter, so dev, test and production can all be connected together. " +
+      "An independent project, not made or endorsed by Microsoft.",
+    why:
+      "The official Azure VPN Client allows one connection at a time. If you work across several virtual networks you end up disconnecting and reconnecting all day.",
+    highlights: [
+      "Several VPN profiles connected at once, each on its own adapter",
+      "Entra ID sign-in in your browser; MFA and Conditional Access still apply",
+      "Private DNS for Azure services such as App Service, PostgreSQL and Key Vault",
+      "Drop in your azurevpnconfig.xml; connects without an admin prompt after install",
+    ],
+    category: "Desktop & system",
+    language: "C#",
+    stack: [".NET", "Windows", "OpenVPN", "Entra ID"],
+    featured: true,
+    links: [{ label: "Latest release", url: "https://github.com/ric-v/open-azure-p2s-vpn-client/releases/latest" }],
+  },
+  {
+    slug: "desk-critter",
+    name: "desk-critter",
+    owner: "ric-v",
+    repo: "claude-desk-critter",
+    tagline: "A pixel critter that lives in the Claude app and your terminal.",
+    description:
+      "A Claude Code mod: a little orange critter that walks around your prompt box, acts out what Claude is doing, " +
+      "levels up as you work together, wears hats and reminds you to drink water. Runs locally; nothing is sent anywhere.",
+    why:
+      "Long coding sessions with an AI are quiet. The critter gives you a glanceable sign of what Claude is doing — reading, searching, editing or waiting on you — and a bit of company.",
+    highlights: [
+      "Reacts to Claude's work: types when editing, reads when reading, waves when it needs permission",
+      "Pet it, pick it up and throw it; it earns XP and unlocks hats",
+      "Works in the desktop app and in terminals, including kitty, Ghostty, iTerm2 and WezTerm",
+      "No server, no telemetry: a hooks module plus a GPU shader",
+    ],
+    category: "Developer tools",
+    language: "TypeScript",
+    stack: ["TypeScript", "Claude Code plugin", "Shaders"],
+    featured: true,
+    links: [{ label: "Install", url: "https://github.com/ric-v/claude-desk-critter#install" }],
+  },
+
   // ── Go libraries ───────────────────────────────────────────────────────────
   {
     slug: "glog",
@@ -295,6 +419,8 @@ export const PROJECTS: Project[] = [
     repo: "glog",
     tagline: "A concurrent, thread-safe logger for Go.",
     description: "Simple interfaces for fast, safe logging from many goroutines, in plain text or structured JSON.",
+    why:
+      "Logging from many goroutines shouldn't need hand-rolled locking. glog is safe to call from anywhere and outputs plain text or structured JSON with one line of setup.",
     highlights: [
       "Thread-safe by design — log from any goroutine",
       "Structured (JSON) or unstructured output",
@@ -315,6 +441,8 @@ export const PROJECTS: Project[] = [
     tagline: "Common slice helpers for Go that cut boilerplate.",
     description:
       "The functions you keep rewriting — In, Map, Filter, Reduce and friends — written once, for any element type.",
+    why:
+      "Every Go project ends up rewriting the same slice helpers. This puts In, Map, Filter, Reduce and friends in one place, written once for any element type.",
     highlights: [
       "In, Map, Filter and Reduce for any slice type",
       "Insert, append, replace and remove at any position",
@@ -327,6 +455,7 @@ export const PROJECTS: Project[] = [
     links: [
       { label: "pkg.go.dev", url: "https://pkg.go.dev/github.com/ric-v/go-func-collections/array" },
     ],
+    icon: "/icons/go-func-collections.svg",
   },
   {
     slug: "task-master",
@@ -335,6 +464,8 @@ export const PROJECTS: Project[] = [
     repo: "task-master.go",
     tagline: "A customisable task execution system and library for Go.",
     description: "Schedule and run tasks from Go code with zero external dependencies.",
+    why:
+      "Running recurring jobs from Go shouldn't mean pulling in a heavy scheduler. task-master.go runs interval-based tasks in a few lines, with no third-party dependencies.",
     highlights: [
       "Interval-based scheduler in a few lines of code",
       "No third-party dependencies",
@@ -345,6 +476,7 @@ export const PROJECTS: Project[] = [
     stack: ["Go"],
     featured: true,
     links: [{ label: "pkg.go.dev", url: "https://pkg.go.dev/github.com/dev-asterix/task-master.go" }],
+    icon: "/icons/task-master.svg",
   },
 ];
 
